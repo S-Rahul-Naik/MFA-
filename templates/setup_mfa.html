@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block title %}Setup MFA Authentication{% endblock %}
+
+{% block content %}
+<div class="auth-container">
+    <div class="auth-box mfa-box">
+        <h2>🔐 Setup Two-Factor Authentication</h2>
+        <p class="subtitle">Scan the QR code with your authenticator app (Google Authenticator, Authy, etc.)</p>
+        
+        <div class="mfa-setup">
+            <h3>Step 1: Scan QR Code</h3>
+            <p style="color: var(--text-secondary); margin-bottom: 1.5rem;">Open your authenticator app and scan this QR code</p>
+            
+            <div class="qr-code-container">
+                <img src="{{ qr_uri }}" alt="QR Code" />
+            </div>
+            
+            <div class="manual-entry">
+                <h4 style="color: var(--text-primary); margin-bottom: 1rem;">Or enter this code manually:</h4>
+                <div class="otp-secret">{{ otp_secret }}</div>
+            </div>
+        </div>
+        
+        <form method="POST">
+            <h3 style="text-align: center; color: var(--text-primary); margin-bottom: 1.5rem;">Step 2: Verify Setup</h3>
+            <div class="form-group">
+                <label for="otp">Enter the 6-digit code from your authenticator app:</label>
+                <input type="text" id="otp" name="otp" 
+                       pattern="[0-9]{6}" 
+                       maxlength="6" 
+                       placeholder="000000" 
+                       required 
+                       autofocus
+                       style="text-align: center; font-size: 1.5rem; letter-spacing: 0.5rem;">
+                <small>This code changes every 30 seconds</small>
+            </div>
+            <button type="submit" class="btn btn-primary">Complete Setup</button>
+        </form>
+        
+        <div class="auth-footer">
+            <p>Having trouble? <a href="{{ url_for('register') }}">Register again</a></p>
+        </div>
+    </div>
+</div>
+{% endblock %}
